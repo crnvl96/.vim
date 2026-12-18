@@ -18,18 +18,6 @@ vim9script
 g:mapleader = ' '
 nnoremap <Space> <Nop>
 
-# dirvish supplants netrw (explicit choice): never load it.
-# Must be set before $VIMRUNTIME/plugin/netrwPlugin.vim is sourced.
-g:loaded_netrwPlugin = 1
-g:loaded_netrw = 1
-
-# dirvish itself: only when installed (plain packadd! would E919 otherwise).
-# Must live in the vimrc: plugin files run during the load-plugins step,
-# where packadd! is too late to load anything.
-if isdirectory(expand('~/.vim/pack/vendor/opt/vim-dirvish'))
-  packadd! vim-dirvish
-endif
-
 syntax on
 filetype plugin indent on
 
