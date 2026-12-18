@@ -6,9 +6,10 @@ if exists('+autocomplete')
   set autocomplete
   set autocompletedelay=80
   set complete=o^5,.^10,w^5,b^5,u^3,t^3
-  set completeopt=menuone,noselect,fuzzy,popup
+  set completeopt=menuone,noselect,fuzzy,nosort,popup
   set completefuzzycollect=keyword
-  set pumheight=12 pummaxwidth=60
+  set infercase                 # match case of typed text in inserted matches
+  set pumheight=15 pummaxwidth=60
   set shortmess+=c              # no 'match 1 of 5' messages
   # Tab/S-Tab move through the menu; Enter accepts a selected item
   inoremap <silent><expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"

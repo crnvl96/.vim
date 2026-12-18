@@ -18,6 +18,11 @@ vim9script
 g:mapleader = ' '
 nnoremap <Space> <Nop>
 
+# True colors and dark background; must come before :colorscheme
+# (ported from nvim plugin/41_ui.lua: termguicolors, background)
+set termguicolors
+set background=dark
+
 syntax on
 filetype plugin indent on
 
