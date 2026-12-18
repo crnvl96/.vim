@@ -26,4 +26,9 @@ set background=dark
 syntax on
 filetype plugin indent on
 
+call plug#begin()
+  Plug 'tpope/vim-fugitive'
+  Plug 'vifm/vifm.vim'
+call plug#end()
+
 colorscheme habamax

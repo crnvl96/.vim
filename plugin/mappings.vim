@@ -61,6 +61,8 @@ noremap <Leader>ws <C-w>s
 noremap <Leader>wv <C-w>v
 noremap <Leader>wx <C-w>x
 
+noremap <Leader>ee :Vifm<CR>
+
 # --- Command-line editing -----------------------------------------------
 # Readline-style movement
 cnoremap <C-a> <Home>
@@ -80,3 +82,23 @@ cnoremap <C-w> <C-w>
 # (same pattern as the <Up>/<Down> mappings in cmdline.vim).
 cnoremap <expr> <C-p> wildmenumode() ? "\<C-e>\<S-Up>" : "\<S-Up>"
 cnoremap <expr> <C-n> wildmenumode() ? "\<C-e>\<S-Down>" : "\<S-Down>"
+
+# Delete back to (not including) the previous '/', keeping the slash:
+#   path/to/file -> path/to/
+#   path         -> (empty)
+#   /path        -> /
+#   /path/       -> /path/   (no change: nothing between cursor and slash)
+# With the cursor away from the end of the line, the text between the
+# previous '/' and the cursor is removed. Applies to :, / and ? command
+# lines, like readline's unix-filename-rubout.
+def DeleteBackToSlash(): string
+  const line = getcmdline()
+  const pos = getcmdpos()
+  const before = strpart(line, 0, max([0, pos - 1]))
+  const tail = strpart(line, pos - 1)
+  const k = strridx(before, '/')
+  const head = k == -1 ? '' : strpart(before, 0, k + 1)
+  setcmdpos(strlen(head) + 1)
+  return head .. tail
+enddef
+cnoremap <M-BS> <C-\>e<SID>DeleteBackToSlash()<CR>
