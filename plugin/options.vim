@@ -7,6 +7,12 @@ else
   set clipboard=unnamed
 endif
 
+# Reload changed files eagerly when Vim regains focus or the cursor idles
+augroup vimrc-autoread
+    autocmd!
+    autocmd FocusGained,BufEnter,CursorHold * checktime
+augroup END
+
 # Editing and display
 set number relativenumber
 set hidden                      # switch buffers without saving first
@@ -24,6 +30,7 @@ set belloff=all
 set history=1000
 set nrformats-=octal            # Ctrl-A on 007 gives 008, not 010
 set updatetime=300
+set autoread
 
 # Search
 set incsearch hlsearch          # highlight matches as you type, keep them after
