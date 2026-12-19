@@ -1,25 +1,38 @@
 vim9script
 
-# :find uses fd to list files and fuzzy-matches them (Vim 9.1.0831+ 'findfunc')
-if exists('+findfunc') && executable('fd')
-  var fd_files: list<string> = []
+# :find lists files and fuzzy-matches them (Vim 9.1.0831+ 'findfunc')
+# File list: fd, falling back to rg --files, then find
+if exists('+findfunc')
+  var find_files: list<string> = []
 
-  def FdFind(cmdarg: string, _: bool): list<string>
-    if empty(fd_files)
-      fd_files = systemlist('fd --type f --hidden --follow --exclude .git --color never')
+  def ListFiles(): list<string>
+    if executable('fd')
+      return systemlist('fd --type f --hidden --follow --exclude .git --color never')
+    elseif executable('rg')
+      return systemlist('rg --files --hidden --follow --glob "!.git"')
+    else
+      # find has no way to exclude .git or strip the leading ./; do both here
+      var files = systemlist('find . -name .git -prune -o -type f -print')
+      return files->map((_, v) => substitute(v, '^\./', '', ''))
     endif
-    return empty(cmdarg) ? fd_files : matchfuzzy(fd_files, cmdarg)
   enddef
 
-  def ResetFdFiles()
-    fd_files = []
+  def FindList(cmdarg: string, _: bool): list<string>
+    if empty(find_files)
+      find_files = ListFiles()
+    endif
+    return empty(cmdarg) ? find_files : matchfuzzy(find_files, cmdarg)
   enddef
 
-  &findfunc = 'FdFind'
+  def ResetFindFiles()
+    find_files = []
+  enddef
 
-  # Re-run fd once per command line, so new files show up
-  augroup FdFindCache
+  &findfunc = 'FindList'
+
+  # Re-list files once per command line, so new files show up
+  augroup FindListCache
     autocmd!
-    autocmd CmdlineEnter : ResetFdFiles()
+    autocmd CmdlineEnter : ResetFindFiles()
   augroup END
 endif
