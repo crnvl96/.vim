@@ -35,7 +35,7 @@ noremap <leader>y <Cmd>%yank +<CR>
 # --- Find / grep --------------------------------------------------------
 # Leader mappings: find a file, grep the project
 noremap <leader>ff :find<Space>
-noremap <leader>fg :Rg<Space>
+noremap <leader>fg :Grep<Space>
 
 # --- File explorer ------------------------------------------------------
 # Open dirvish at the current file's directory (or the dirvish buffer itself)
