@@ -31,6 +31,10 @@ call plug#begin()
   Plug 'vifm/vifm.vim'
   Plug 'lambdalisue/vim-fern'
   Plug 'lambdalisue/vim-fern-hijack'
+  Plug 'Shougo/goda.vim'
+  Plug 'Shougo/goda-fi.vim'
+  Plug 'Shougo/goda-fi-ui-ff.vim'
+  Plug 'Shougo/goda-fi-ui-filer.vim'
 call plug#end()
 
 colorscheme habamax

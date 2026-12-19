@@ -75,11 +75,13 @@ cnoremap <M-h> <C-f>
 cnoremap <C-u> <End><C-u>
 # Delete previous word (explicit; same as default, kept for parity)
 cnoremap <C-w> <C-w>
-# Up/Down / Ctrl-p/Ctrl-n walk history. When the wildmenu popup is open,
-# close it first so you land on the full history instead of a match
-# (same pattern as the <Up>/<Down> mappings in cmdline.vim).
-cnoremap <expr> <C-p> wildmenumode() ? "\<C-e>\<S-Up>" : "\<S-Up>"
-cnoremap <expr> <C-n> wildmenumode() ? "\<C-e>\<S-Down>" : "\<S-Down>"
+# Ctrl-p/Ctrl-n navigate the completion items when the wildmenu popup is open;
+# otherwise walk the full command-line history.
+# Note: <Up>/<Down> in cmdline.vim always walk history (closing the popup),
+# and in insert mode <C-n>/<C-p> fall back to keyword completion when the
+# autocomplete menu is closed.
+cnoremap <expr> <C-p> wildmenumode() ? "\<Up>"   : "\<S-Up>"
+cnoremap <expr> <C-n> wildmenumode() ? "\<Down>" : "\<S-Down>"
 
 # Delete back to (not including) the previous '/', keeping the slash:
 #   path/to/file -> path/to/

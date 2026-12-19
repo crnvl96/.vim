@@ -15,4 +15,9 @@ if exists('+autocomplete')
   inoremap <silent><expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
   inoremap <silent><expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
   inoremap <silent><expr> <CR>    pumvisible() && complete_info(['selected']).selected != -1 ? "\<C-y>" : "\<CR>"
+  # C-n/C-p navigate the menu (<Up>/<Down> select next/prev without inserting);
+  # fall back to keyword completion when the menu is closed
+  inoremap <silent><expr> <C-n>   pumvisible() ? "\<Down>" : "\<C-n>"
+  inoremap <silent><expr> <C-p>   pumvisible() ? "\<Up>"   : "\<C-p>"
+
 endif

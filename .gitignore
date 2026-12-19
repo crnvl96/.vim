@@ -6,3 +6,5 @@ spell/
 plugged/
 *.swp
 *.swo
+# Go build output (rebuild via goda#rebuild('fi'))
+goda-fi/goda-fi-config
