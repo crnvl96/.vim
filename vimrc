@@ -29,6 +29,8 @@ filetype plugin indent on
 call plug#begin()
   Plug 'tpope/vim-fugitive'
   Plug 'vifm/vifm.vim'
+  Plug 'lambdalisue/vim-fern'
+  Plug 'lambdalisue/vim-fern-hijack'
 call plug#end()
 
 colorscheme habamax

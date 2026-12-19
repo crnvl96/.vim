@@ -61,8 +61,6 @@ noremap <Leader>ws <C-w>s
 noremap <Leader>wv <C-w>v
 noremap <Leader>wx <C-w>x
 
-noremap <Leader>ee :Vifm<CR>
-
 # --- Command-line editing -----------------------------------------------
 # Readline-style movement
 cnoremap <C-a> <Home>
