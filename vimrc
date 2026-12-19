@@ -21,7 +21,18 @@ nnoremap <Space> <Nop>
 syntax on
 filetype plugin indent on
 
+# Miscellaneous options that don't belong to a specific feature
+set mouse=a
+set updatetime=300
+# Don't wait a full second to tell a lone Esc from an arrow-key sequence
+set ttimeout ttimeoutlen=50
+# Folding and spell off by default
+set nofoldenable
+set nospell
+
 call plug#begin()
   Plug 'tpope/vim-fugitive'
   Plug 'justinmk/vim-dirvish'
+  Plug 'h-east/lsp.vim'
+  Plug 'h-east/vim9ls'
 call plug#end()
