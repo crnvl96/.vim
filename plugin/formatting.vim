@@ -1,7 +1,18 @@
 vim9script
 
-# Formatting and indentation helpers
+# Formatting and indentation
 # (ported from nvim plugin/70_formatter.lua, minus the conform.nvim setup)
+
+# Tabs: two spaces, never literal tabs
+set expandtab shiftwidth=2 softtabstop=2 tabstop=2
+set autoindent smartindent
+
+# Bundled package: honor .editorconfig (see the note about packadd in yank.vim)
+packadd editorconfig
+
+# Re-select the block after indenting so you can repeat
+xnoremap > >gv
+xnoremap < <gv
 
 # Highlight the column after 'textwidth'. Only shows when 'textwidth' is set
 # (e.g. by a filetype plugin or .editorconfig), since it is relative to it.

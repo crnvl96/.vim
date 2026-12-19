@@ -18,23 +18,10 @@ vim9script
 g:mapleader = ' '
 nnoremap <Space> <Nop>
 
-# True colors and dark background; must come before :colorscheme
-# (ported from nvim plugin/41_ui.lua: termguicolors, background)
-set termguicolors
-set background=dark
-
 syntax on
 filetype plugin indent on
 
 call plug#begin()
   Plug 'tpope/vim-fugitive'
-  Plug 'vifm/vifm.vim'
-  Plug 'lambdalisue/vim-fern'
-  Plug 'lambdalisue/vim-fern-hijack'
-  Plug 'Shougo/goda.vim'
-  Plug 'Shougo/goda-fi.vim'
-  Plug 'Shougo/goda-fi-ui-ff.vim'
-  Plug 'Shougo/goda-fi-ui-filer.vim'
+  Plug 'justinmk/vim-dirvish'
 call plug#end()
-
-colorscheme habamax

@@ -43,3 +43,5 @@ enddef
 
 command! -nargs=+ -complete=file Grep Search('Grep', <q-args>, 0)
 command! -nargs=+ -complete=file LGrep Search('LGrep', <q-args>, 1)
+
+noremap <leader>fg :Grep<Space>

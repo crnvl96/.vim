@@ -36,3 +36,5 @@ if exists('+findfunc')
     autocmd CmdlineEnter : ResetFindFiles()
   augroup END
 endif
+
+noremap <leader>ff :find<Space>
